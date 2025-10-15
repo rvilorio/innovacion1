@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrategia de Innovación Institucional - ISFODOSU</title>
+    <!-- Chosen Palette: Warm Neutral with Slate Blue Accent -->
+    <!-- Application Structure Plan: The application is structured as a single-page, scrollable report with a fixed sidebar for navigation, allowing both linear reading and direct access to sections. The structure is thematic, flowing logically from high-level vision and principles to strategic axes, an implementation model (ADDIE), and finally to concrete metrics (KPIs), financials (Budget), and an interactive planning tool. This user flow was chosen to make a complex institutional strategy digestible and actionable for all stakeholders. Key interactions include a filterable KPI dashboard, an expandable budget table, and an AI-powered Activity Planner that suggests initiatives based on institutional data. -->
+    <!-- Visualization & Content Choices: 
+        - Strategic Alignment: A card-based layout (HTML/Tailwind) maps Innovation Axes to PEI axes. Goal: Show connection. Method: Visual grouping.
+        - Implementation Model (ADDIE): A 5-column grid (HTML/Tailwind) with icons. Goal: Explain methodology. Method: Diagrammatic layout.
+        - KPI Dashboard: A dynamic, filterable bar chart (Chart.js). Goal: Compare performance over time. Interaction: Dropdown filter to switch between PEI axes. Justification: Empowers users to analyze relevant metrics.
+        - Budget Allocation: A donut chart (Chart.js) shows high-level proportions, supplemented by a detailed HTML table dynamically populated via JS. Goal: Show both overview and detail. Interaction: Hover on chart, read table. Justification: Provides comprehensive financial transparency.
+        - Activity Planner: An interactive form with a suggestion engine (HTML/JS). Goal: Engage users in strategy implementation. Interaction: Form submission adds cards; a "Suggest" button auto-fills the form with data derived from institutional plans. Justification: Transforms the document from a static report to a collaborative tool. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f7f4;
+            color: #4a4a4a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .active-nav {
+            background-color: #4A5568;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            background-color: #718096;
+            color: #FFFFFF;
+        }
+        .card-gradient {
+            background: linear-gradient(135deg, #e2e8f0 0%, #f7fafc 100%);
+        }
+    </style>
+</head>
+<body class="flex">
+
+    <aside class="w-64 min-h-screen bg-slate-800 text-white p-4 fixed hidden md:block">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl font-bold">ISFODOSU</h2>
+            <p class="text-sm text-slate-300">Estrategia de Innovación</p>
+        </div>
+        <nav id="desktop-nav" class="flex flex-col space-y-2">
+            <a href="#resumen" class="nav-link p-3 rounded-lg">Resumen Ejecutivo</a>
+            <a href="#vision" class="nav-link p-3 rounded-lg">Visión y Misión</a>
+            <a href="#principios" class="nav-link p-3 rounded-lg">Principios Rectores</a>
+            <a href="#alineacion" class="nav-link p-3 rounded-lg">Alineación Estratégica</a>
+            <a href="#ejes" class="nav-link p-3 rounded-lg">Ejes de Innovación</a>
+            <a href="#modelo" class="nav-link p-3 rounded-lg">Modelo de Implementación</a>
+            <a href="#indicadores" class="nav-link p-3 rounded-lg">Panel de Indicadores</a>
+            <a href="#presupuesto" class="nav-link p-3 rounded-lg">Presupuesto</a>
+            <a href="#planificador" class="nav-link p-3 rounded-lg">Planificador</a>
+        </nav>
+    </aside>
+
+    <main class="md:ml-64 w-full p-6 md:p-10">
+        
+        <header class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800">Estrategia de Innovación Institucional</h1>
+            <p class="text-xl text-slate-600 mt-2">Período 2025-2028</p>
+        </header>
+
+        <section id="resumen" class="mb-16 space-y-4 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Resumen Ejecutivo</h2>
+            <p>La presente Estrategia de Innovación Institucional del Instituto Superior de Formación Docente Salomé Ureña (ISFODOSU) establece el marco de acción para el período 2025-2028. Su propósito es consolidar una cultura de innovación que permee todas las funciones sustantivas de la institución: docencia, investigación, extensión y gestión. Alineada con el Plan Estratégico Institucional (PEI) 2025-2028 y la Política Nacional de Innovación, esta estrategia busca posicionar al ISFODOSU como un referente en la formación de docentes capaces de responder a los desafíos de la sociedad del conocimiento.</p>
+            <p>Se definen cuatro ejes estratégicos de innovación: Innovación Académica y Pedagógica, Transformación Digital y Tecnológica, Innovación en Investigación y Vinculación, y Cultura de Innovación y Gestión Ágil. A través de estos ejes, se impulsarán iniciativas concretas para modernizar el currículo, integrar tecnologías emergentes como la Inteligencia Artificial, fomentar la investigación aplicada y optimizar los procesos institucionales, asegurando la calidad, pertinencia y sostenibilidad de la oferta formativa del ISFODOSU.</p>
+        </section>
+
+        <section id="vision" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Visión y Misión de la Innovación</h2>
+            <div class="grid md:grid-cols-2 gap-8 mt-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Visión</h3>
+                    <p class="text-slate-600">Ser una institución de educación superior líder y reconocida a nivel nacional e internacional por su cultura de innovación, que forma docentes agentes de cambio, capaces de transformar la educación y contribuir al desarrollo sostenible de la República Dominicana.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Misión</h3>
+                    <p class="text-slate-600">Impulsar y gestionar sistemáticamente la innovación en los procesos académicos, de investigación, de vinculación y de gestión, mediante la creación de un ecosistema que fomente la creatividad, la colaboración y el uso de tecnologías avanzadas para garantizar una formación docente de excelencia.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="principios" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Principios Rectores</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+                <div class="card-gradient p-6 rounded-lg text-center">
+                    <div class="text-4xl mb-3 text-slate-600">💡</div>
+                    <h3 class="text-lg font-semibold text-slate-800">Centralidad en el Estudiante</h3>
+                    <p class="text-sm text-slate-600">La innovación debe mejorar la experiencia y el aprendizaje integral del futuro docente.</p>
+                </div>
+                <div class="card-gradient p-6 rounded-lg text-center">
+                    <div class="text-4xl mb-3 text-slate-600">🤝</div>
+                    <h3 class="text-lg font-semibold text-slate-800">Colaboración y Co-creación</h3>
+                    <p class="text-sm text-slate-600">Fomentar el trabajo conjunto entre estamentos, recintos y actores externos.</p>
+                </div>
+                <div class="card-gradient p-6 rounded-lg text-center">
+                    <div class="text-4xl mb-3 text-slate-600">📈</div>
+                    <h3 class="text-lg font-semibold text-slate-800">Toma de Decisiones Basada en Evidencia</h3>
+                    <p class="text-sm text-slate-600">Utilizar datos para orientar, evaluar y escalar las iniciativas de innovación.</p>
+                </div>
+                 <div class="card-gradient p-6 rounded-lg text-center">
+                    <div class="text-4xl mb-3 text-slate-600">🌱</div>
+                    <h3 class="text-lg font-semibold text-slate-800">Sostenibilidad y Responsabilidad Social</h3>
+                    <p class="text-sm text-slate-600">Promover innovaciones con impacto positivo en la sociedad y el medio ambiente.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="alineacion" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Alineación Estratégica con el PEI 2025-2028</h2>
+             <p class="mt-4 text-slate-600">Esta estrategia de innovación no es un esfuerzo aislado; se integra y potencia directamente los tres ejes estratégicos del Plan Estratégico Institucional (PEI) del ISFODOSU. Cada eje de innovación contribuye al logro de los objetivos y metas definidos en el PEI.</p>
+            <div class="mt-6 grid md:grid-cols-3 gap-6">
+                 <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <span class="text-xs font-bold uppercase text-slate-500">PEI Eje 1</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-1">Calidad Académica y de los Aprendizajes</h3>
+                    <p class="mt-2 text-slate-600 text-sm">Potenciado por la innovación pedagógica, el diseño curricular flexible y la integración de tecnologías para enriquecer los procesos de enseñanza-aprendizaje.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <span class="text-xs font-bold uppercase text-slate-500">PEI Eje 2</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-1">Investigación, Extensión y Vinculación</h3>
+                    <p class="mt-2 text-slate-600 text-sm">Impulsado a través de nuevas metodologías de investigación aplicada, plataformas de transferencia de conocimiento y proyectos de innovación social con la comunidad.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <span class="text-xs font-bold uppercase text-slate-500">PEI Eje 3</span>
+                    <h3 class="text-xl font-bold text-slate-800 mt-1">Fortalecimiento de la Gestión Institucional</h3>
+                    <p class="mt-2 text-slate-600 text-sm">Soportado por la transformación digital de los servicios, la adopción de modelos de gestión ágiles y el desarrollo de una cultura organizacional que valora la experimentación y la mejora continua.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ejes" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Ejes Estratégicos de Innovación</h2>
+            <div id="ejes-container" class="space-y-4 mt-6">
+            </div>
+        </section>
+        
+        <section id="modelo" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Modelo de Implementación: ADDIE</h2>
+            <p class="mt-4 text-slate-600">Para la gestión y desarrollo de proyectos de innovación, especialmente en el ámbito de la virtualización y el diseño instruccional, ISFODOSU adopta el modelo ADDIE. Este marco de trabajo sistemático asegura la calidad y efectividad de las soluciones desarrolladas.</p>
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-5 gap-4 text-center">
+                <div class="bg-white p-4 rounded-lg shadow border-t-4 border-sky-500">
+                    <div class="text-4xl font-bold text-sky-600">A</div>
+                    <h3 class="font-semibold mt-2">Analizar</h3>
+                    <p class="text-xs text-slate-500 mt-1">Definir necesidades, objetivos y el perfil de la audiencia.</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-t-4 border-indigo-500">
+                    <div class="text-4xl font-bold text-indigo-600">D</div>
+                    <h3 class="font-semibold mt-2">Diseñar</h3>
+                    <p class="text-xs text-slate-500 mt-1">Crear el guion instruccional, estrategias de evaluación y prototipos.</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-t-4 border-purple-500">
+                    <div class="text-4xl font-bold text-purple-600">D</div>
+                    <h3 class="font-semibold mt-2">Desarrollar</h3>
+                    <p class="text-xs text-slate-500 mt-1">Producir los contenidos y materiales de aprendizaje.</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-t-4 border-pink-500">
+                    <div class="text-4xl font-bold text-pink-600">I</div>
+                    <h3 class="font-semibold mt-2">Implementar</h3>
+                    <p class="text-xs text-slate-500 mt-1">Ejecutar el programa formativo y capacitar a los facilitadores.</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow border-t-4 border-red-500">
+                    <div class="text-4xl font-bold text-red-600">E</div>
+                    <h3 class="font-semibold mt-2">Evaluar</h3>
+                    <p class="text-xs text-slate-500 mt-1">Medir la efectividad y el impacto a través de evaluación formativa y sumativa.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="indicadores" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Panel de Indicadores Clave (KPIs)</h2>
+             <p class="mt-4 text-slate-600">El seguimiento al éxito de esta estrategia se realizará a través de indicadores clave derivados del PEI. Estos indicadores nos permitirán medir el progreso hacia nuestras metas y tomar decisiones informadas. Seleccione un eje del PEI para visualizar sus indicadores asociados.</p>
+             <div class="mt-6 bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                 <div class="flex justify-between items-center mb-4 flex-wrap gap-4">
+                    <h3 class="text-xl font-semibold text-slate-800">Metas de Indicadores Clave por Eje PEI (2025-2028)</h3>
+                    <select id="kpi-filter" class="border border-slate-300 rounded-md p-2">
+                        <option value="eje1" selected>Eje 1: Calidad Académica</option>
+                        <option value="eje2">Eje 2: Investigación y Extensión</option>
+                        <option value="eje3">Eje 3: Gestión Institucional</option>
+                    </select>
+                 </div>
+                <div class="chart-container">
+                    <canvas id="kpiChart"></canvas>
+                </div>
+             </div>
+        </section>
+
+        <section id="presupuesto" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Presupuesto de Innovación</h2>
+            <p class="mt-4 text-slate-600">La implementación de la estrategia de innovación se respalda con una asignación presupuestaria específica, derivada de los requerimientos financieros definidos en el Plan Operativo Anual (POA). A continuación, se presenta un resumen y desglose del presupuesto proyectado.</p>
+             <div class="mt-6 grid md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-1 bg-white p-6 rounded-xl shadow-md border border-slate-200 flex flex-col justify-center text-center">
+                    <h3 class="text-lg font-semibold text-slate-500">Presupuesto Total Estimado (2026)</h3>
+                    <p class="text-4xl font-bold text-slate-800 mt-2">RD$ 49,802,000</p>
+                    <p class="text-xs text-slate-500 mt-2">(Basado en datos del POA 2026)</p>
+                </div>
+                <div class="md:col-span-2 bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-4 text-center">Distribución Presupuestaria por Eje PEI (POA 2026)</h3>
+                    <div class="chart-container" style="height: 300px; max-height: 40vh;">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                <h3 class="text-xl font-semibold text-slate-800 mb-4">Desglose del Presupuesto (POA 2026)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Eje Estratégico PEI</th>
+                                <th scope="col" class="px-6 py-3">Actividad / Iniciativa Clave</th>
+                                <th scope="col" class="px-6 py-3 text-right">Presupuesto Asignado (2026)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="budget-details-table">
+                        </tbody>
+                         <tfoot class="font-semibold text-slate-800 bg-slate-100">
+                            <tr>
+                                <td colspan="2" class="px-6 py-3 text-right">Total General</td>
+                                <td id="budget-total" class="px-6 py-3 text-right"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="planificador" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-semibold text-slate-700 border-b-2 border-slate-300 pb-2">Planificador de Actividades de Innovación</h2>
+            <p class="mt-4 text-slate-600">Utilice este espacio para proponer actividades que contribuyan a los ejes estratégicos. Puede completar el formulario manualmente o hacer clic en "Sugerir Actividad" para que el sistema genere una propuesta basada en el PEI.</p>
+            
+            <div class="mt-6 bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                <form id="activity-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label for="eje-select" class="block text-sm font-medium text-slate-700">Eje Estratégico del PEI</label>
+                        <select id="eje-select" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                            <option value="eje1">Calidad Académica</option>
+                            <option value="eje2">Investigación y Extensión</option>
+                            <option value="eje3">Gestión Institucional</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="activity-description" class="block text-sm font-medium text-slate-700">Descripción de la Actividad</label>
+                        <textarea id="activity-description" rows="3" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="Ej: Implementar un piloto de aulas invertidas para..."></textarea>
+                    </div>
+                    <div>
+                        <label for="activity-responsible" class="block text-sm font-medium text-slate-700">Unidad Responsable</label>
+                        <input type="text" id="activity-responsible" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="Ej: Decanato de Grado, Vicerrectoría...">
+                    </div>
+                    <div>
+                        <label for="activity-involved" class="block text-sm font-medium text-slate-700">Instancias Involucradas</label>
+                        <input type="text" id="activity-involved" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="Ej: Recintos, Depto. de Calidad...">
+                    </div>
+                     <div class="md:col-span-2">
+                        <label for="activity-kpi" class="block text-sm font-medium text-slate-700">Resultado Esperado / KPI</label>
+                        <input type="text" id="activity-kpi" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="Ej: Aumento del 10% en la satisfacción estudiantil...">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="activity-resources" class="block text-sm font-medium text-slate-700">Recursos Necesarios</label>
+                        <input type="text" id="activity-resources" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="Ej: Plataforma Moodle, capacitadores, presupuesto...">
+                    </div>
+                    <div class="md:col-span-2 grid sm:grid-cols-2 gap-4">
+                        <button type="button" id="suggest-activity-btn" class="w-full bg-slate-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-slate-600 transition duration-300">Sugerir Actividad</button>
+                        <button type="submit" class="w-full bg-slate-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-slate-800 transition duration-300">Añadir Actividad</button>
+                    </div>
+                </form>
+            </div>
+        
+            <div class="mt-8 grid md:grid-cols-3 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-slate-700 mb-4 text-center">Calidad Académica</h3>
+                    <div id="activities-eje1" class="space-y-4 bg-slate-100 p-4 rounded-lg min-h-[200px]">
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-slate-700 mb-4 text-center">Investigación y Extensión</h3>
+                    <div id="activities-eje2" class="space-y-4 bg-slate-100 p-4 rounded-lg min-h-[200px]">
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-slate-700 mb-4 text-center">Gestión Institucional</h3>
+                    <div id="activities-eje3" class="space-y-4 bg-slate-100 p-4 rounded-lg min-h-[200px]">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const ejesData = [
+                {
+                    title: 'Innovación Académica y Pedagógica',
+                    description: 'Transformar la experiencia de enseñanza-aprendizaje mediante la actualización curricular, la adopción de metodologías activas y la integración de tecnologías educativas para desarrollar las competencias del siglo XXI en los futuros docentes.',
+                    initiatives: [
+                        'Diseño e implementación de microcredenciales y rutas de aprendizaje flexibles.',
+                        'Exploración e integración de herramientas de Inteligencia Artificial para la personalización del aprendizaje y la tutoría inteligente.',
+                        'Capacitación docente continua en modelos pedagógicos innovadores y herramientas digitales.',
+                        'Acreditación de programas de grado y posgrado bajo estándares de calidad nacionales e internacionales.'
+                    ]
+                },
+                {
+                    title: 'Transformación Digital y Tecnológica',
+                    description: 'Impulsar la digitalización integral de la institución para optimizar los procesos académicos y administrativos, mejorar los servicios y garantizar una infraestructura tecnológica robusta, segura y escalable.',
+                    initiatives: [
+                        'Modernización de la plataforma de gestión del aprendizaje (LMS).',
+                        'Implementación de soluciones de analítica de datos e Inteligencia Artificial para la toma de decisiones y la optimización de procesos.',
+                        'Desarrollo de un sistema integrado de gestión de información estudiantil y académica.',
+                        'Garantizar la ciberseguridad y la protección de datos institucionales.'
+                    ]
+                },
+                {
+                    title: 'Innovación en Investigación y Vinculación',
+                    description: 'Fomentar una cultura de investigación aplicada que genere conocimiento pertinente para el sistema educativo dominicano y fortalecer los lazos con la comunidad a través de proyectos de extensión e innovación social.',
+                    initiatives: [
+                        'Creación de semilleros y grupos de investigación interdisciplinarios.',
+                        'Uso de Inteligencia Artificial para el análisis de grandes volúmenes de datos educativos y la identificación de tendencias.',
+                        'Desarrollo de una plataforma para la gestión de proyectos de investigación y extensión.',
+                        'Fortalecimiento de la red de egresados y su vinculación con iniciativas institucionales.'
+                    ]
+                },
+                 {
+                    title: 'Cultura de Innovación y Gestión Ágil',
+                    description: 'Promover un entorno organizacional que incentive la creatividad, la experimentación y la colaboración, adoptando prácticas de gestión ágiles que permitan una mayor capacidad de respuesta y adaptación al cambio.',
+                    initiatives: [
+                        'Lanzamiento de un programa de intraemprendimiento para ideas innovadoras de la comunidad ISFODOSU.',
+                        'Desarrollo de competencias en tecnologías emergentes, incluyendo Inteligencia Artificial, para todo el personal.',
+                        'Implementación de un sistema de gestión de la calidad para el aseguramiento del desempeño institucional.',
+                        'Programas de desarrollo de liderazgo y competencias para la gestión del cambio.'
+                    ]
+                }
+            ];
+
+            const ejesContainer = document.getElementById('ejes-container');
+            ejesData.forEach(eje => {
+                const ejeElement = document.createElement('div');
+                ejeElement.className = 'bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden';
+                ejeElement.innerHTML = `
+                    <button class="w-full text-left p-4 bg-slate-50 hover:bg-slate-100 transition duration-200">
+                        <h3 class="text-xl font-semibold text-slate-800">${eje.title}</h3>
+                    </button>
+                    <div class="p-4 hidden">
+                        <p class="text-slate-600 mb-4">${eje.description}</p>
+                        <h4 class="font-semibold text-slate-700 mb-2">Iniciativas Clave:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            ${eje.initiatives.map(i => `<li>${i}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                ejesContainer.appendChild(ejeElement);
+
+                ejeElement.querySelector('button').addEventListener('click', () => {
+                    const content = ejeElement.querySelector('div');
+                    const isHidden = content.classList.contains('hidden');
+                    
+                    document.querySelectorAll('#ejes-container > div > div').forEach(c => c.classList.add('hidden'));
+
+                    if (isHidden) {
+                        content.classList.remove('hidden');
+                    }
+                });
+            });
+
+            const kpiData = {
+                eje1: {
+                    labels: ['Avance Acreditación (%)', 'Estudiantes Matriculados (Grado)', 'Docentes que ingresan a carrera (%)'],
+                    datasets: [
+                        { label: '2025', data: [0, 3649, 0], backgroundColor: 'rgba(54, 162, 235, 0.6)'},
+                        { label: '2026', data: [20, 3933, 90], backgroundColor: 'rgba(75, 192, 192, 0.6)'},
+                        { label: '2027', data: [30, 4216, 93], backgroundColor: 'rgba(153, 102, 255, 0.6)'},
+                        { label: '2028', data: [40, 4500, 95], backgroundColor: 'rgba(255, 159, 64, 0.6)'}
+                    ]
+                },
+                eje2: {
+                    labels: ['Publicaciones Indexadas Cat. A (%)', 'Proyectos Extensión con financiamiento ext. (%)', 'Egresados activos en red (%)'],
+                    datasets: [
+                        { label: '2025', data: [20, 20, 2], backgroundColor: 'rgba(54, 162, 235, 0.6)'},
+                        { label: '2026', data: [22, 22, 3], backgroundColor: 'rgba(75, 192, 192, 0.6)'},
+                        { label: '2027', data: [24, 24, 4], backgroundColor: 'rgba(153, 102, 255, 0.6)'},
+                        { label: '2028', data: [25, 25, 5], backgroundColor: 'rgba(255, 159, 64, 0.6)'}
+                    ]
+                },
+                eje3: {
+                    labels: ['Índice Desempeño Institucional', 'Tasa Movilidad Estudiantil (%)', 'Tasa Movilidad Docente (%)'],
+                    datasets: [
+                        { label: '2025', data: [0, 1.12, 3.39], backgroundColor: 'rgba(54, 162, 235, 0.6)'},
+                        { label: '2026', data: [80, 1.14, 3.86], backgroundColor: 'rgba(75, 192, 192, 0.6)'},
+                        { label: '2027', data: [85, 1.18, 4.35], backgroundColor: 'rgba(153, 102, 255, 0.6)'},
+                        { label: '2028', data: [87, 1.33, 4.84], backgroundColor: 'rgba(255, 159, 64, 0.6)'}
+                    ]
+                }
+            };
+
+            const kpiCtx = document.getElementById('kpiChart').getContext('2d');
+            const kpiChart = new Chart(kpiCtx, {
+                type: 'bar',
+                data: kpiData.eje1,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        title: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        if (context.label.includes('%')) {
+                                           label += context.parsed.y + '%';
+                                        } else {
+                                           label += new Intl.NumberFormat('es-DO').format(context.parsed.y);
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('kpi-filter').addEventListener('change', function(e) {
+                const selectedEje = e.target.value;
+                kpiChart.data = kpiData[selectedEje];
+                kpiChart.update();
+            });
+
+            const budgetData = {
+                labels: ['Eje 1: Calidad Académica', 'Eje 2: Investigación y Ext.', 'Eje 3: Gestión Institucional'],
+                datasets: [{
+                    data: [12320000, 29482000, 8000000],
+                    backgroundColor: ['#4A5568', '#718096', '#A0AEC0'],
+                    hoverOffset: 4
+                }]
+            };
+
+            const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(budgetCtx, {
+                type: 'doughnut',
+                data: budgetData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    const value = context.raw;
+                                    const total = context.chart.getDatasetMeta(0).total;
+                                    const percentage = ((value / total) * 100).toFixed(2) + '%';
+                                    const currencyFormatter = new Intl.NumberFormat('es-DO', { style: 'currency', currency: 'DOP' });
+                                    label += currencyFormatter.format(value) + ` (${percentage})`;
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const budgetDetails2026 = {
+                eje1: {
+                    name: "Calidad Académica",
+                    activities: [
+                        { name: 'Formación continua y posgrado', budget: 9820000 },
+                        { name: 'Proyecto de acreditación de titulaciones', budget: 2500000 }
+                    ]
+                },
+                eje2: {
+                    name: "Investigación y Extensión",
+                     activities: [
+                        { name: 'Programas de Investigación, transferencia e Innovación', budget: 24482000 },
+                        { name: 'Vinculación de los egresados con la institución', budget: 5000000 }
+                    ]
+                },
+                eje3: {
+                    name: "Gestión Institucional",
+                    activities: [
+                        { name: 'Programa de Movilidad y Vínculos Internacionales', budget: 8000000 }
+                    ]
+                }
+            };
+            
+            const budgetTableBody = document.getElementById('budget-details-table');
+            let totalBudget = 0;
+            const currencyFormatter = new Intl.NumberFormat('es-DO', { style: 'currency', currency: 'DOP' });
+
+            for (const ejeKey in budgetDetails2026) {
+                const eje = budgetDetails2026[ejeKey];
+                const activities = eje.activities;
+                
+                activities.forEach((activity, index) => {
+                    const row = document.createElement('tr');
+                    row.className = 'bg-white border-b';
+                    
+                    let ejeCell = '';
+                    if (index === 0) {
+                        ejeCell = `<td rowspan="${activities.length}" class="px-6 py-4 font-medium text-slate-900 align-top">${eje.name}</td>`;
+                    }
+                    
+                    row.innerHTML = `
+                        ${ejeCell}
+                        <td class="px-6 py-4">${activity.name}</td>
+                        <td class="px-6 py-4 text-right">${currencyFormatter.format(activity.budget)}</td>
+                    `;
+                    budgetTableBody.appendChild(row);
+                    totalBudget += activity.budget;
+                });
+            }
+            document.getElementById('budget-total').textContent = currencyFormatter.format(totalBudget);
+
+            const activityForm = document.getElementById('activity-form');
+            const ejeSelect = document.getElementById('eje-select');
+            const activityDesc = document.getElementById('activity-description');
+            const activityResp = document.getElementById('activity-responsible');
+            const activityInvolved = document.getElementById('activity-involved');
+            const activityKpi = document.getElementById('activity-kpi');
+            const activityResources = document.getElementById('activity-resources');
+            const suggestBtn = document.getElementById('suggest-activity-btn');
+
+            const colEje1 = document.getElementById('activities-eje1');
+            const colEje2 = document.getElementById('activities-eje2');
+            const colEje3 = document.getElementById('activities-eje3');
+
+            const suggestedActivities = {
+                eje1: [
+                    { description: 'Desarrollar un programa de mentoría docente para la integración de nuevas tecnologías en el aula.', responsible: 'Dirección de Desarrollo Profesoral', involved: 'Decanato de Grado, Direcciones Académicas', kpi: 'Incremento del 20% en el uso de herramientas digitales en la planificación de clases.', resources: 'Plataforma de mentoría, horas de dedicación de mentores, material de capacitación.' },
+                    { description: 'Implementar un sistema de evaluación de competencias estudiantiles basado en portafolios digitales.', responsible: 'Vicerrectoría Académica', involved: 'Depto. de Calidad, Decanatos, Registro', kpi: '100% de los programas de grado utilizando portafolios digitales para la evaluación final.', resources: 'Software de portafolios, capacitación para docentes y estudiantes, soporte técnico.' },
+                    { description: 'Lanzar un proyecto de acreditación internacional para 3 programas de grado clave.', responsible: 'Vicerrectora Académica', involved: 'Decanato de Grado, Dirección de Planificación', kpi: 'Presentación de informes de autoevaluación a agencias acreditadoras.', resources: 'Consultores externos, presupuesto para tasas de acreditación, equipo de trabajo dedicado.' },
+                    { description: 'Pilotear un sistema de tutoría inteligente basado en IA para reforzar matemáticas en estudiantes de primer año.', responsible: 'Vicerrectoría Académica', involved: 'Dirección de Tecnología, Decanato de Grado', kpi: 'Mejora del 15% en las calificaciones de los estudiantes participantes.', resources: 'Software de tutoría IA, licencias, equipo de implementación, capacitación docente.' }
+                ],
+                eje2: [
+                    { description: 'Crear un "Fondo Semilla" para financiar proyectos de investigación aplicada de docentes y estudiantes.', responsible: 'Dirección de Investigación', involved: 'Recintos, Comité de Investigación', kpi: 'Financiamiento de 10 proyectos de investigación por año.', resources: 'Presupuesto anual asignado, comité de evaluación de propuestas, plataforma de gestión.' },
+                    { description: 'Establecer una Cátedra Abierta sobre Innovación Educativa con la participación de expertos nacionales e internacionales.', responsible: 'Vicerrectoría de Innovación y Desarrollo', involved: 'Depto. de Comunicaciones, Recintos', kpi: 'Realización de 4 eventos de cátedra al año con más de 200 asistentes por evento.', resources: 'Plataforma de webinars, honorarios para ponentes, equipo de comunicación.' },
+                    { description: 'Desarrollar un programa de "Innovación Social" para vincular proyectos de extensión con los ODS.', responsible: 'Dirección de Extensión', involved: 'Recintos, Organizaciones Comunitarias', kpi: 'Ejecución de 5 proyectos de extensión alineados a los ODS con participación comunitaria.', resources: 'Alianzas con ONGs, presupuesto para materiales, transporte, equipo de coordinación.' },
+                    { description: 'Fortalecer la red de egresados mediante una plataforma digital interactiva y eventos de networking.', responsible: 'Departamento de Egresados', involved: 'Recintos, Calidad de la Gestión, Comunicaciones', kpi: 'Aumentar la tasa de egresados activos en la red al 5% para 2028.', resources: 'Plataforma web/móvil, presupuesto para eventos, personal de coordinación.'}
+                ],
+                eje3: [
+                    { description: 'Digitalizar y automatizar el 80% de los trámites estudiantiles (inscripción, solicitud de récords, etc.).', responsible: 'Dirección de Tecnología', involved: 'Registro, Admisiones, todas las áreas administrativas', kpi: 'Reducción del 50% en el tiempo de respuesta para trámites estudiantiles.', resources: 'Software de gestión de procesos (BPM), desarrollo de portal de autoservicio, capacitación al personal.' },
+                    { description: 'Implementar un cuadro de mando integral (Balanced Scorecard) para el seguimiento del PEI.', responsible: 'Dirección de Planificación y Desarrollo', involved: 'Depto. de Calidad, Vicerrectorías', kpi: 'Disponibilidad en línea del cuadro de mando actualizado trimestralmente.', resources: 'Software de BI (Business Intelligence), analista de datos, capacitación a directivos.' },
+                    { description: 'Lanzar un programa de "Buzón de Ideas" digital para fomentar el intraemprendimiento del personal.', responsible: 'Vicerrectoría de Gestión', involved: 'Recursos Humanos, Comunicaciones', kpi: 'Recepción y evaluación de al menos 50 ideas de mejora por año.', resources: 'Plataforma de gestión de ideas, comité evaluador, incentivos para las mejores propuestas.' },
+                    { description: 'Diseñar e implementar un programa de movilidad estudiantil y docente con alianzas internacionales.', responsible: 'Vicerrectoría Académica', involved: 'Bienestar Estudiantil, Desarrollo Profesoral', kpi: 'Lograr una tasa de movilidad estudiantil del 1.33% y docente del 4.84% para 2028.', resources: 'Convenios con universidades, presupuesto para becas, personal de relaciones internacionales.'},
+                    { description: 'Implementar un chatbot con IA para atender preguntas frecuentes de estudiantes 24/7 en el portal web.', responsible: 'Dirección de Tecnología', involved: 'Admisiones, Registro, Bienestar Estudiantil', kpi: 'Reducción del 30% en correos y llamadas sobre consultas básicas.', resources: 'Plataforma de chatbot, desarrollador/consultor, base de conocimiento.' }
+                ]
+            };
+
+            suggestBtn.addEventListener('click', function() {
+                const eje = ejeSelect.value;
+                const activitiesForEje = suggestedActivities[eje];
+                const suggestion = activitiesForEje[Math.floor(Math.random() * activitiesForEje.length)];
+                
+                activityDesc.value = suggestion.description;
+                activityResp.value = suggestion.responsible;
+                activityInvolved.value = suggestion.involved;
+                activityKpi.value = suggestion.kpi;
+                activityResources.value = suggestion.resources;
+            });
+
+            activityForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const eje = ejeSelect.value;
+                const desc = activityDesc.value.trim();
+                const resp = activityResp.value.trim();
+                const involved = activityInvolved.value.trim();
+                const kpi = activityKpi.value.trim();
+                const resources = activityResources.value.trim();
+
+                if (!desc || !resp || !kpi || !resources || !involved) {
+                    return;
+                }
+
+                const activityCard = document.createElement('div');
+                activityCard.className = 'bg-white p-4 rounded-lg shadow-md border border-slate-200 space-y-2';
+                activityCard.innerHTML = `
+                    <p class="font-semibold text-slate-800">${desc}</p>
+                    <p class="text-sm text-slate-600"><span class="font-semibold">Responsable:</span> ${resp}</p>
+                    <p class="text-sm text-slate-600"><span class="font-semibold">Involucrados:</span> ${involved}</p>
+                    <p class="text-sm text-slate-600"><span class="font-semibold">Resultado Esperado:</span> ${kpi}</p>
+                    <p class="text-sm text-slate-600"><span class="font-semibold">Recursos:</span> ${resources}</p>
+                    <button class="text-xs text-red-500 hover:text-red-700 font-semibold mt-2 remove-btn">Eliminar</button>
+                `;
+
+                if (eje === 'eje1') {
+                    colEje1.appendChild(activityCard);
+                } else if (eje === 'eje2') {
+                    colEje2.appendChild(activityCard);
+                } else if (eje === 'eje3') {
+                    colEje3.appendChild(activityCard);
+                }
+                
+                activityCard.querySelector('.remove-btn').addEventListener('click', function() {
+                    activityCard.remove();
+                });
+
+                activityForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
+
